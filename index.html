@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AfterFeel AI - Odkrywaj narzedzia AI</title>
+    <meta
+      name="description"
+      content="Odkrywaj darmowe i niszowe narzedzia AI. AfterFeel AI pomaga szybko znalezc przydatne AI tools w jednym uporzadkowanym katalogu."
+    >
+    <meta name="theme-color" content="#f6f3ff">
+    <link rel="canonical" href="/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/data/tools.js"></script>
+    <script defer src="assets/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Przejdz do tresci</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="/" aria-label="Strona glowna AfterFeel AI">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-logo" src="assets/images/logo/logo.png" alt="" onerror="this.hidden = true">
+          <span class="brand-fallback">AF</span>
+        </span>
+        <span class="brand-name">AfterFeel <span>AI</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Glowna nawigacja">
+        <a class="nav-featured" href="#free-tools" data-filter-link="free">Darmowe AI</a>
+        <a href="#categories">Kategorie</a>
+        <a href="#all-tools">Wszystkie</a>
+      </nav>
+
+      <button class="menu-button" type="button" aria-label="Otworz menu" aria-expanded="false" data-menu-button>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="mobile-menu" aria-label="Menu mobilne" data-mobile-menu hidden>
+        <a class="mobile-featured" href="#free-tools" data-filter-link="free">Darmowe AI</a>
+        <a href="#categories">Kategorie</a>
+        <a href="#all-tools">Wszystkie</a>
+      </nav>
+    </header>
+
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="pill-tag">Nowe narzedzia codziennie</p>
+        <h1 id="hero-title">Odkrywaj narzedzia AI,<br><span>o ktorych mowi swiat</span></h1>
+        <p class="hero-lede">
+          Uporzadkowane miejsce na narzedzia AI warte Twojego czasu - darmowe, przydatne i niszowe.
+          Znajdziesz je w sekundy, bez dziesieciu zakladek.
+        </p>
+
+        <form class="hero-search" id="tool-search-form" role="search" aria-label="Szukaj narzedzi AI">
+          <div class="search-control search-control-large">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="visually-hidden" for="tool-search">Szukaj narzedzi</label>
+            <input
+              class="search-input"
+              id="tool-search"
+              name="q"
+              type="search"
+              placeholder="Szukaj w katalogu AI - wpisz grafika, glos, kod..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button class="search-clear" type="button" aria-label="Wyczysc wyszukiwanie" data-clear-search hidden>x</button>
+            <kbd class="search-kbd" aria-hidden="true" data-search-kbd>/</kbd>
+          </div>
+          <p class="search-meta" id="result-count" aria-live="polite"></p>
+        </form>
+
+        <div class="hero-stats" aria-label="Statystyki katalogu">
+          <span><strong id="hero-tool-count">0</strong> narzedzi</span>
+          <span class="dot"></span>
+          <span><strong id="hero-category-count">0</strong> kategorii</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="pillbar" data-pillbar>
+      <div class="pillscroll" id="category-filters" aria-label="Filtruj narzedzia po kategorii"></div>
+    </div>
+
+    <main class="main-content" id="main-content">
+      <section class="section-shell search-results-section" id="search-results" aria-labelledby="search-results-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Wyszukiwanie</p>
+            <h2 id="search-results-title">Wyniki</h2>
+            <p class="section-sub" id="search-results-sub"></p>
+          </div>
+        </div>
+        <div class="tool-grid" id="search-results-list"></div>
+        <p class="empty-state" id="empty-state" hidden>Brak narzedzi pasujacych do wyszukiwania.</p>
+      </section>
+
+      <section class="section-shell" id="free-tools" aria-labelledby="free-title">
+        <div class="free-hub">
+          <div class="free-hub-head">
+            <p class="free-badge">Darmowe AI</p>
+            <h2 id="free-title">Najlepsze darmowe narzedzia AI</h2>
+            <p>
+              Wyselekcjonowane narzedzia AI gotowe do uzycia od reki - bez oplat, bez ciezkiego SaaS-a,
+              z jasnym opisem tego, do czego naprawde sie nadaja.
+            </p>
+            <a class="hub-cta" href="#all-tools" data-filter-link="free">Zobacz wszystkie darmowe <span aria-hidden="true">-></span></a>
+          </div>
+          <div class="tool-grid" id="free-tools-list"></div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="categories" aria-labelledby="categories-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Odkrywaj</p>
+            <h2 id="categories-title">Przegladaj wedlug kategorii</h2>
+            <p class="section-sub">Przejdz prosto do narzedzi, ktorych potrzebujesz.</p>
+          </div>
+        </div>
+        <div class="category-grid" id="category-list"></div>
+      </section>
+
+      <section class="section-shell" id="all-tools" aria-labelledby="tools-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Katalog</p>
+            <h2 id="tools-title">Wszystkie narzedzia AI</h2>
+            <p class="section-sub" id="tools-subtitle"></p>
+          </div>
+          <button class="clear-filter" type="button" id="clear-filter" hidden>Pokaz wszystkie kategorie</button>
+        </div>
+        <div class="tool-grid" id="tool-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark-small" aria-hidden="true">AF</span>
+          <span class="brand-name">AfterFeel <span>AI</span></span>
+        </div>
+        <div class="footer-columns">
+          <div>
+            <h2>Odkrywaj</h2>
+            <a href="#free-tools">Darmowe AI</a>
+            <a href="#categories">Kategorie</a>
+            <a href="#all-tools">Wszystkie narzedzia</a>
+          </div>
+          <div>
+            <h2>Kategorie</h2>
+            <a href="#categories">Research</a>
+            <a href="#categories">Content</a>
+            <a href="#categories">Kod</a>
+          </div>
+          <div>
+            <h2>Wiecej</h2>
+            <a href="#all-tools">Wszystkie narzedzia</a>
+            <a href="#main-content">Wroc na gore</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 AfterFeel AI. Kuratorska platforma narzedzi AI.</span>
+      </div>
+    </footer>
+  </body>
+</html>
