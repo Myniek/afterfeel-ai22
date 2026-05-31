@@ -101,13 +101,23 @@ function isFreeTool(tool) {
   return tool.badgeKind === "free" || normalizeText(tool.pricing).includes("100");
 }
 
-function createTile({ grad, glyph, label }) {
+function createTile({ grad, glyph, image, label }) {
   const tile = document.createElement("span");
   tile.className = "letter-tile";
-  tile.textContent = glyph || getInitials(label);
   tile.style.setProperty("--tile-a", grad?.[0] || "#a78bfa");
   tile.style.setProperty("--tile-b", grad?.[1] || "#7c3aed");
   tile.setAttribute("aria-hidden", "true");
+
+  if (image) {
+    const logo = document.createElement("img");
+    logo.className = "tool-logo";
+    logo.src = image;
+    logo.alt = "";
+    tile.append(logo);
+  } else {
+    tile.textContent = glyph || getInitials(label);
+  }
+
   return tile;
 }
 
@@ -127,7 +137,7 @@ function createToolCard(tool) {
   const top = document.createElement("div");
   top.className = "card-top";
   top.append(
-    createTile({ grad: tool.grad, glyph: tool.glyph, label: tool.name }),
+    createTile({ grad: tool.grad, glyph: tool.glyph, image: tool.image, label: tool.name }),
     createBadge(tool.badgeKind)
   );
 
